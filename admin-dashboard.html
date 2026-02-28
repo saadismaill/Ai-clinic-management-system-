@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AI Clinic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-notes-medical"></i>
+                <span>ClinicAdmin</span>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li><a href="#" class="nav-item active"><i class="fa-solid fa-chart-pie"></i> Overview</a></li>
+                <li><a href="#" class="nav-item"><i class="fa-solid fa-user-doctor"></i> Manage Doctors</a></li>
+                <li><a href="#" class="nav-item"><i class="fa-solid fa-users"></i> Receptionists</a></li>
+                <li><a href="#" class="nav-item"><i class="fa-solid fa-money-check-dollar"></i> Subscriptions</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-block" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                </div>
+                <div class="user-profile">
+                    <div class="user-info" style="text-align: right;">
+                        <span class="user-name" id="topbarName">Admin User</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1>System Overview</h1>
+                        <p>Monitor your clinic's performance and staff</p>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon primary"><i class="fa-solid fa-users-medical"></i></div>
+                        <div class="stat-details">
+                            <h3>1,204</h3>
+                            <p>Total Patients</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success"><i class="fa-solid fa-calendar-check"></i></div>
+                        <div class="stat-details">
+                            <h3>45</h3>
+                            <p>Appointments Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon info"><i class="fa-solid fa-user-doctor"></i></div>
+                        <div class="stat-details">
+                            <h3>12</h3>
+                            <p>Active Doctors</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="card mb-3">
+                    <h3 class="mb-2">Monthly Appointments</h3>
+                    <div style="height: 300px; width: 100%;">
+                        <canvas id="appointmentsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Staff Added -->
+                <div class="card">
+                    <div class="flex-between mb-2">
+                        <h3>Recent Staff Registrations</h3>
+                        <button class="btn btn-primary btn-sm" id="addStaffBtn"><i class="fa-solid fa-plus"></i> Add
+                            Staff</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staffTableBody">
+                                <!-- Populated dynamically -->
+                                <tr>
+                                    <td>Dr. Sarah Jenkins</td>
+                                    <td>sarah@clinic.com</td>
+                                    <td><span class="badge badge-role">Doctor</span></td>
+                                    <td>Active</td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 0.25rem 0.5rem;"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="btn btn-danger" style="padding: 0.25rem 0.5rem;"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Patients View Area -->
+                <div class="card mt-3">
+                    <div class="flex-between mb-2">
+                        <h3>Registered Patients (View Only)</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Registered On</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminPatientsTableBody">
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">Loading patients...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Staff Registration Modal -->
+    <div class="modal-overlay" id="staffModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Register New Staff</h2>
+                <button class="modal-close" id="closeStaffModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="staffForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="staffName" class="form-control" placeholder="Dr. John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="staffEmail" class="form-control" placeholder="staff@clinic.com"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Temporary Password</label>
+                        <input type="password" id="staffPassword" class="form-control" placeholder="Minimum 6 chars"
+                            required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Assign Role</label>
+                        <select id="staffRole" class="form-control" required>
+                            <option value="">-- Select Role --</option>
+                            <option value="doctor">Doctor</option>
+                            <option value="receptionist">Receptionist</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelStaffBtn">Cancel</button>
+                <button type="submit" form="staffForm" class="btn btn-primary" id="saveStaffBtn">Register Staff</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Staff Modal -->
+    <div class="modal-overlay" id="editStaffModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Edit Staff</h2>
+                <button class="modal-close" id="closeEditStaffModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="editStaffForm">
+                    <input type="hidden" id="editStaffId">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="editStaffName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="editStaffEmail" class="form-control" required disabled
+                            title="Email cannot be changed directly">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Role</label>
+                        <select id="editStaffRole" class="form-control" required>
+                            <option value="doctor">Doctor</option>
+                            <option value="receptionist">Receptionist</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelEditStaffBtn">Cancel</button>
+                <button type="submit" form="editStaffForm" class="btn btn-primary">Update Staff</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/dashboard-ui.js"></script>
+    <script type="module" src="js/roles/admin.js"></script>
+</body>
+
+</html>

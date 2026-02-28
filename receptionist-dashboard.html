@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receptionist Dashboard - AI Clinic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-notes-medical"></i>
+                <span>Front Desk</span>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li><a href="#" class="nav-item active"><i class="fa-solid fa-calendar-days"></i> Appointments</a></li>
+                <li><a href="#" class="nav-item"><i class="fa-solid fa-user-plus"></i> Register Patient</a></li>
+                <li><a href="#" class="nav-item"><i class="fa-solid fa-hospital-user"></i> Patient Records</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-block" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                </div>
+                <div class="user-profile">
+                    <div class="user-info" style="text-align: right;">
+                        <span class="user-name" id="topbarName">Receptionist Name</span>
+                        <span class="user-role">Receptionist</span>
+                    </div>
+                    <div class="avatar"><i class="fa-solid fa-bell-concierge"></i></div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1>Appointments Dashboard</h1>
+                        <p>Manage today's bookings and patient registrations</p>
+                    </div>
+                    <button class="btn btn-primary" id="newAppointmentBtn"><i class="fa-solid fa-plus"></i> Book
+                        Appointment</button>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="flex-between mb-2">
+                        <h3>Today's Schedule</h3>
+                        <input type="date" class="form-control" style="width: auto;">
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Doctor</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentList">
+                                <tr>
+                                    <td>Jane Smith</td>
+                                    <td>Dr. Jenkins</td>
+                                    <td>10:00 AM</td>
+                                    <td><span class="badge badge-pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-success" style="padding: 0.25rem 0.5rem;"><i
+                                                class="fa-solid fa-check"></i></button>
+                                        <button class="btn btn-outline" style="padding: 0.25rem 0.5rem;"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Patient Records Section -->
+                <div class="card">
+                    <div class="flex-between mb-2">
+                        <h3>Patient Records</h3>
+                        <button class="btn btn-outline btn-sm" id="newPatientBtn"><i class="fa-solid fa-user-plus"></i>
+                            Add Patient</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>Email</th>
+                                    <th>Registered On</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="receptionistPatientsTableBody">
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">Loading patients...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="appointmentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Book Appointment</h2>
+                <button class="modal-close" id="closeAptModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="bookForm">
+                    <div class="form-group">
+                        <label class="form-label">Select Patient</label>
+                        <select class="form-control" id="patientSelect" required>
+                            <option value="">Loading patients...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Select Doctor</label>
+                        <select class="form-control" id="doctorSelect" required>
+                            <option value="">Loading doctors...</option>
+                        </select>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Time</label>
+                            <input type="time" class="form-control">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelAptBtn">Cancel</button>
+                <button class="btn btn-primary">Book Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Registration Modal -->
+    <div class="modal-overlay" id="patientModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Register New Patient</h2>
+                <button class="modal-close" id="closePatientModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="patientForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="patName" class="form-control" placeholder="Patient Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="patEmail" class="form-control" placeholder="patient@example.com"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Temporary Password</label>
+                        <input type="password" id="patPassword" class="form-control" placeholder="Minimum 6 chars"
+                            required minlength="6">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelPatientBtn">Cancel</button>
+                <button type="submit" form="patientForm" class="btn btn-primary" id="savePatientBtn">Register</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Patient Modal -->
+    <div class="modal-overlay" id="editPatientModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Edit Patient</h2>
+                <button class="modal-close" id="closeEditPatientModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="editPatientForm">
+                    <input type="hidden" id="editPatId">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="editPatName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="editPatEmail" class="form-control" required disabled
+                            title="Email cannot be changed directly">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelEditPatBtn">Cancel</button>
+                <button type="submit" form="editPatientForm" class="btn btn-primary">Update Patient</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/dashboard-ui.js"></script>
+    <script type="module" src="js/roles/receptionist.js"></script>
+</body>
+
+</html>
